@@ -1,0 +1,160 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "308517f9-e6f0-4652-82bf-7b97854331c1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -624,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1CETBxD6C16iJ5BhAZutk7o7NRd9bpMyimKuwpps21nU",
+          "mode": "list",
+          "cachedResultName": "birthday project 3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CETBxD6C16iJ5BhAZutk7o7NRd9bpMyimKuwpps21nU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CETBxD6C16iJ5BhAZutk7o7NRd9bpMyimKuwpps21nU/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "8dc2d27c-a35f-4669-8e47-ea816299fd4a",
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -352,
+        64
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XDcdfNqg7Tjb0Z6L",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d64d92f2-9419-4d00-a549-71bc5a957e92",
+              "leftValue": "={{ String($json['DOB']).slice(0, 5) }}",
+              "rightValue": "={{ $now.toFormat('dd-MM') }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0325d8b8-9891-48cc-bcbe-a0838414c8ff",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -48,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.GMAIL }}",
+        "subject": "HAPPY BIRTHDAY MY DEAR FRIEND",
+        "message": "=\n{{\n`<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n</head>\n\n<body style=\"margin:0; padding:0; background:#f3e8ff; font-family:Arial,sans-serif;\">\n\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f3e8ff;padding:35px 10px;\">\n<tr>\n<td align=\"center\">\n\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden;\">\n\n<tr>\n<td align=\"center\" style=\"background:linear-gradient(135deg,#7b2ff7,#f107a3);padding:40px 20px;color:#ffffff;\">\n\n<div style=\"font-size:55px;\">🎈🎂🎈</div>\n\n<h1 style=\"font-size:34px;margin:15px 0;color:#ffffff;\">\nHAPPY BIRTHDAY!\n</h1>\n\n<p style=\"font-size:17px;margin:0;color:#ffffff;\">\nToday is all about YOU! ✨\n</p>\n\n</td>\n</tr>\n\n<tr>\n<td align=\"center\" style=\"padding:35px 25px;\">\n\n<p style=\"font-size:19px;color:#444444;\">\nDear\n</p>\n\n<h2 style=\"font-size:32px;color:#e91e8f;margin:5px 0 20px;\">\n${$('Get row(s) in sheet').item.json.NAME} ❤️\n</h2>\n\n<div style=\"font-size:55px;\">🎁 🎉 🥳</div>\n\n<p style=\"font-size:17px;line-height:1.8;color:#555555;\">\nWishing you a very Happy Birthday! May your special day\nbe filled with endless happiness, beautiful moments,\nunforgettable memories and lots of love.\n</p>\n\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#fff0f7;border-radius:12px;margin:25px 0;\">\n<tr>\n<td align=\"center\" style=\"padding:22px;\">\n<h2 style=\"color:#d63384;margin:0 0 12px;\">\n🌟 Special Wishes For You 🌟\n</h2>\n\n<p style=\"font-size:16px;line-height:1.8;color:#555;margin:0;\">\nMay all your dreams come true.<br>\nMay success follow you everywhere.<br>\nMay your smile shine brighter every day!\n</p>\n</td>\n</tr>\n</table>\n\n<h2 style=\"color:#7b2ff7;\">\nHave an Amazing Year Ahead! 💖\n</h2>\n\n<p style=\"font-size:18px;color:#555;\">\nKeep Smiling 😊 Stay Blessed!\n</p>\n\n<div style=\"font-size:35px;margin-top:20px;\">\n🎊 🎂 🎊\n</div>\n\n</td>\n</tr>\n\n<tr>\n<td align=\"center\" style=\"background:#7b2ff7;padding:22px;color:#ffffff;\">\n\n<p style=\"font-size:16px;margin:0;\">\nMade with ❤️ Just for You!\n</p>\n\n<p style=\"font-size:12px;margin:10px 0 0;color:#eeeeee;\">\nBirthday Wishes Automation | n8n\n</p>\n\n</td>\n</tr>\n\n</table>\n\n</td>\n</tr>\n</table>\n\n</body>\n</html>`\n}}\n",
+        "options": {}
+      },
+      "id": "9d804aa1-ef57-4ebb-8dd7-4336d1444469",
+      "name": "Send a message",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        288,
+        48
+      ],
+      "webhookId": "8490dea9-5950-4141-a7a0-b08f47704ffc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Qz0vhgBncM8UQPN",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "44536195-7dbd-433c-a303-7a2bb9bce9c9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b25deb974fa46b1fdbc58fdb72c054743e82f442d28f0a6cf2588b671c2d1d70"
+  },
+  "nodeGroups": [],
+  "id": "JtRkLiCMNJ58kSdm",
+  "tags": []
+}

@@ -1,0 +1,172 @@
+{
+  "name": "project1 lovable from",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "STUDENT INFORMATION",
+        "formDescription": "FILL THE FROM IN DETAIL",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "WHAT IS YOUR NAME",
+              "placeholder": "JOHN",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "GMAIL ID",
+              "fieldType": "email",
+              "placeholder": "ABC@GMAIL.COM",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "AGE",
+              "fieldType": "number",
+              "placeholder": "23",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -256,
+        -16
+      ],
+      "id": "a073c73b-a9f5-40e1-8138-dc5a13c311df",
+      "name": "On form submission",
+      "webhookId": "44fa6421-cf7b-41c6-a933-6ea68720af73"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1qpoLdBpKjgnoCjNhDFRngA33NAjEJfQjfnwz4HeEqq4",
+          "mode": "list",
+          "cachedResultName": "N8N GOOGLE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qpoLdBpKjgnoCjNhDFRngA33NAjEJfQjfnwz4HeEqq4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qpoLdBpKjgnoCjNhDFRngA33NAjEJfQjfnwz4HeEqq4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "WHAT IS YOUR NAME": "={{ $json['WHAT IS YOUR NAME'] }}",
+            "GMAIL ID": "={{ $json['GMAIL ID'] }}",
+            "AGE": "={{ $json.AGE }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "WHAT IS YOUR NAME",
+              "displayName": "WHAT IS YOUR NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "GMAIL ID",
+              "displayName": "GMAIL ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AGE",
+              "displayName": "AGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        -144
+      ],
+      "id": "86dfc991-857d-499e-bb51-cdf161d72f76",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sFZLkGhTaOkYtkzi",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json['GMAIL ID'] }}",
+        "subject": "SUCCUSSFULLY SUBMITTED",
+        "message": "= <!DOCTYPE html> <html> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> </head>  <body style=\"margin:0;padding:0;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;\">  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f1f5f9;padding:35px 12px;\"> <tr> <td align=\"center\">  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;\">  <!-- Header --> <tr> <td style=\"background:#172554;padding:35px 25px;text-align:center;\"> <h1 style=\"color:#ffffff;margin:0;font-size:26px;\"> Registration Successful! </h1> <p style=\"color:#bfdbfe;font-size:14px;margin:12px 0 0;\"> Your form has been successfully submitted. </p> </td> </tr>  <!-- Main Content --> <tr> <td style=\"padding:35px 30px;\">  <p style=\"font-size:17px;color:#1e293b;\"> Hello <strong>{{ $('On form submission').item.json['WHAT IS YOUR NAME'] }}</strong>, </p>  <p style=\"font-size:15px;line-height:1.8;color:#475569;\"> Thank you for submitting your details. We have successfully received your registration information. Please find your submitted details below. </p>  <!-- Student Details --> <table width=\"100%\" cellpadding=\"12\" cellspacing=\"0\" style=\"background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin:25px 0;\">  <tr> <td colspan=\"2\" style=\"font-size:16px;font-weight:bold;color:#172554;border-bottom:1px solid #e2e8f0;\"> Your Registration Details </td> </tr>  <tr> <td style=\"color:#64748b;font-size:14px;\">Full Name</td> <td align=\"right\" style=\"color:#0f172a;font-size:14px;font-weight:bold;\"> {{ $('On form submission').item.json['WHAT IS YOUR NAME'] }} </td> </tr>  <tr> <td style=\"color:#64748b;font-size:14px;\">Gmail ID</td> <td align=\"right\" style=\"color:#0f172a;font-size:14px;font-weight:bold;\"> {{ $('On form submission').item.json['GMAIL ID'] }} </td> </tr>  <tr> <td style=\"color:#64748b;font-size:14px;\">Age</td> <td align=\"right\" style=\"color:#0f172a;font-size:14px;font-weight:bold;\"> {{ $('On form submission').item.json['AGE'] }} </td> </tr>  </table>  <!-- Success Message --> <table width=\"100%\" cellpadding=\"15\" cellspacing=\"0\" style=\"background:#ecfdf5;border-radius:8px;\"> <tr> <td> <p style=\"margin:0;color:#047857;font-size:14px;line-height:1.7;\"> <strong>✓ Submission Confirmed</strong><br> Your information has been received successfully. Please keep this email for your reference. </p> </td> </tr> </table>  <p style=\"font-size:14px;line-height:1.7;color:#475569;margin-top:25px;\"> Thank you for your interest. We appreciate your time and look forward to staying connected with you. </p>  <p style=\"font-size:14px;color:#334155;line-height:1.7;\"> Best Regards,<br> <strong style=\"color:#172554;\">Registration Team</strong> </p>  </td> </tr>  <!-- Footer --> <tr> <td style=\"background:#f8fafc;padding:22px;text-align:center;border-top:1px solid #e2e8f0;\"> <p style=\"font-size:12px;color:#64748b;margin:0;\"> This is an automated confirmation email. Please do not reply directly. </p> <p style=\"font-size:12px;color:#94a3b8;margin:10px 0 0;\"> © 2026 | All Rights Reserved </p> </td> </tr>  </table>  </td> </tr> </table>  </body> </html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        160
+      ],
+      "id": "c0456e98-5c1b-42e2-ac8f-55846e2611b8",
+      "name": "Send a message",
+      "webhookId": "403fbaaf-8924-44fb-9955-ead88e96277a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GHVLYvcrtnQlorK2",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "db465ae0-1a63-40af-8f89-235bf37df901",
+  "meta": {
+    "instanceId": "7fb9854bb7dd9a87790cded4ba5bb8c5cab01aed400f4fe54f3efddc30b86205"
+  },
+  "nodeGroups": [],
+  "id": "Zl5zPyqdPpGfHuZg",
+  "tags": []
+}

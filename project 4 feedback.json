@@ -1,0 +1,483 @@
+{
+  "name": "project 4 feedback",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "FEEDBACK FORM",
+        "formDescription": "GIVE PRODUCT RATING ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "name ",
+              "placeholder": "enter name like :john",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "email id?",
+              "fieldType": "email",
+              "placeholder": "abc@gmail.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "rating",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "5"
+                  },
+                  {
+                    "option": "4"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "1"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -784,
+        -96
+      ],
+      "id": "084d47d8-aa9e-4e70-8b16-3bfd81385ea9",
+      "name": "On form submission",
+      "webhookId": "d52bf80a-817c-4c4e-9700-4b1911c273ab"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.rating }}",
+                    "rightValue": 1,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "8dbea416-3995-4c09-abea-8f438eb45850"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "327d29a1-ac52-4ed0-9cb2-d15a9da4f659",
+                    "leftValue": "={{ $json.rating }}",
+                    "rightValue": 2,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "3f9f1a4f-827e-49f2-9fc0-de3242dd6d18",
+                    "leftValue": "={{ $json.rating }}",
+                    "rightValue": 3,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "94a219f3-5aa8-4609-b135-7f69f7cde296",
+                    "leftValue": "={{ $json.rating }}",
+                    "rightValue": 4,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "3eb2b386-17ec-4117-96ce-ac5bf0196c0b",
+                    "leftValue": "={{ $json.rating }}",
+                    "rightValue": 5,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "5"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -80,
+        -144
+      ],
+      "id": "ec492c71-13fc-4840-ae36-ec212c949fa3",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['email id?'] }}",
+        "subject": "We Appreciate Your Feedback",
+        "message": "=<h2>D{{ $json['name '] }}ear ,</h2> <p>Thank you for giving us a 3-star rating.</p> <p>We appreciate your honest feedback.</p> <p>We understand there is room for improvement, and we would love to make your next experience better.</p> <p>Thank you for helping us improve!</p> <p>Best Regards,<br>Customer Feedback Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        336,
+        -16
+      ],
+      "id": "b0be4449-3e95-4e46-bf79-acc850f258a4",
+      "name": "Send a message",
+      "webhookId": "71d4106f-a8da-4200-8b26-b50d9f6a8a3b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Qz0vhgBncM8UQPN",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['email id?'] }}",
+        "subject": "Thank You for Your Excellent Feedback!",
+        "message": "=<h2>Dear{{ $json['name '] }} ,</h2> <p>Thank you for giving us a 5-star rating!</p> <p>We are delighted that you had an excellent experience with us.</p> <p>Your positive feedback motivates us to continue providing the best service.</p> <h3>Thank you for your support!</h3> <p>Best Regards,<br>Customer Feedback Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        336,
+        288
+      ],
+      "id": "9e33034a-5c7b-4ced-9e2c-a5717dcf3494",
+      "name": "Send a message1",
+      "webhookId": "17390f1e-2d0e-4584-9a4b-ed1f79f61cc8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Qz0vhgBncM8UQPN",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['email id?'] }}",
+        "subject": "Thank You for Your Valuable Feedback!",
+        "message": "=<h2>Dear {{ $json['name '] }},</h2> <p>Thank you for rating us 4 stars!</p> <p>We are happy to know that you had a very good experience.</p> <p>We will continue working to make your next experience even better.</p> <p>Thank you for choosing us!</p> <p>Best Regards,<br>Customer Feedback Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        336,
+        112
+      ],
+      "id": "c1371e03-f959-4a51-88ed-38acf3a779d0",
+      "name": "Send a message2",
+      "webhookId": "c99d4a44-ec52-449a-b9cb-48088ea4abdd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Qz0vhgBncM8UQPN",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['email id?'] }}",
+        "subject": "We Are Sorry About Your Experience",
+        "message": "=<h2>Dear{{ $json['name '] }} ,</h2>\n<p>We sincerely apologize for your disappointing experience.</p>\n<p>We noticed that you gave us a 1-star rating.</p>\n<p>Your feedback matters to us, and we would appreciate an opportunity to understand the problem and improve our service.</p>\n<p>Thank you for bringing this to our attention.</p>\n<p>Best Regards,<br>Customer Feedback Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        336,
+        -352
+      ],
+      "id": "b4e5a388-4f43-4454-87d5-865bc8c76822",
+      "name": "Send a message3",
+      "webhookId": "f8d8a07a-85e2-42c9-808f-aef61abf90ca",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Qz0vhgBncM8UQPN",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['email id?'] }}",
+        "subject": "Sorry Your Experience Was Not Satisfactory",
+        "message": "=<h2>Dear {{ $json.rating }},</h2>\n<p>Thank you for sharing your feedback.</p>\n<p>We are sorry that your experience did not meet your expectations.</p>\n<p>Your feedback is important to us. We will work hard to improve our service.</p>\n<p>We hope to serve you better next time.</p>\n<p>Best Regards,<br>Customer Feedback Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        336,
+        -192
+      ],
+      "id": "b81191cf-8dd2-4827-bf44-dd2d7a2f288f",
+      "name": "Send a message4",
+      "webhookId": "48de780e-b05b-49a1-86fc-48b2184447bc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Qz0vhgBncM8UQPN",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "13yw5iCKrzM_x6o3Fq-I7_2-sYe0abNfRG3WVv0lyvu0",
+          "mode": "list",
+          "cachedResultName": "PROJECT4_FEEDBACK",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13yw5iCKrzM_x6o3Fq-I7_2-sYe0abNfRG3WVv0lyvu0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13yw5iCKrzM_x6o3Fq-I7_2-sYe0abNfRG3WVv0lyvu0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NAME": "={{ $json['name '] }}",
+            "EMAIL": "={{ $json['email id?'] }}",
+            "RATING": "={{ $json.rating }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "RATING",
+              "displayName": "RATING",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -464,
+        64
+      ],
+      "id": "42b85dd1-3434-4a85-a254-88f03fe68625",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XDcdfNqg7Tjb0Z6L",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message3": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message4": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c362ee24-d9d4-4b31-9854-e75e54af84f2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b25deb974fa46b1fdbc58fdb72c054743e82f442d28f0a6cf2588b671c2d1d70"
+  },
+  "nodeGroups": [],
+  "id": "8YP05tIPW0Nvahpd",
+  "tags": []
+}

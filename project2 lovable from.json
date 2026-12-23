@@ -1,0 +1,152 @@
+{
+  "name": "project1 lovable from",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1qpoLdBpKjgnoCjNhDFRngA33NAjEJfQjfnwz4HeEqq4",
+          "mode": "list",
+          "cachedResultName": "N8N GOOGLE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qpoLdBpKjgnoCjNhDFRngA33NAjEJfQjfnwz4HeEqq4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qpoLdBpKjgnoCjNhDFRngA33NAjEJfQjfnwz4HeEqq4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "WHAT IS YOUR NAME": "={{ $json.body.name }}",
+            "GMAIL ID": "={{ $json.body.email }}",
+            "AGE": "={{ $json.body.age }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "WHAT IS YOUR NAME",
+              "displayName": "WHAT IS YOUR NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "GMAIL ID",
+              "displayName": "GMAIL ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AGE",
+              "displayName": "AGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        -32
+      ],
+      "id": "e0c8bb0a-d92d-4ad3-9863-cab5b80c2ebe",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XDcdfNqg7Tjb0Z6L",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.email }}",
+        "subject": "SUCCUSSFULLY SUBMITTED",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n</head>\n<body style=\"margin:0;padding:0;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;\">\n\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f1f5f9;padding:35px 12px;\">\n  <tr>\n    <td align=\"center\">\n\n      <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;\">\n\n        <!-- Header -->\n        <tr>\n          <td style=\"background:#172554;padding:35px 25px;text-align:center;\">\n            <h1 style=\"color:#ffffff;margin:0;font-size:26px;\">Registration Successful!</h1>\n            <p style=\"color:#bfdbfe;font-size:14px;margin:12px 0 0;\">\n              Your form has been successfully submitted.\n            </p>\n          </td>\n        </tr>\n\n        <!-- Main Content -->\n        <tr>\n          <td style=\"padding:35px 30px;\">\n\n            <p style=\"font-size:17px;color:#1e293b;\">\n              Hello <strong>{{ $json.body.name }}</strong>,\n            </p>\n\n            <p style=\"font-size:15px;line-height:1.8;color:#475569;\">\n              Thank you for submitting your details. We have successfully received your registration information. Please find your submitted details below.\n            </p>\n\n            <!-- Registration Details -->\n            <table width=\"100%\" cellpadding=\"12\" cellspacing=\"0\" style=\"background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin:25px 0;\">\n              <tr>\n                <td colspan=\"2\" style=\"font-size:16px;font-weight:bold;color:#172554;border-bottom:1px solid #e2e8f0;\">\n                  Your Registration Details\n                </td>\n              </tr>\n              <tr>\n                <td style=\"color:#64748b;font-size:14px;\">Full Name</td>\n                <td align=\"right\" style=\"color:#0f172a;font-size:14px;font-weight:bold;\">\n                  {{ $json.body.name }}\n                </td>\n              </tr>\n              <tr>\n                <td style=\"color:#64748b;font-size:14px;\">Gmail ID</td>\n                <td align=\"right\" style=\"color:#0f172a;font-size:14px;font-weight:bold;\">\n                  {{ $json.body.email }}\n                </td>\n              </tr>\n              <tr>\n                <td style=\"color:#64748b;font-size:14px;\">Age</td>\n                <td align=\"right\" style=\"color:#0f172a;font-size:14px;font-weight:bold;\">\n                  {{ $json.body.age }}\n                </td>\n              </tr>\n            </table>\n\n            <!-- Success Message -->\n            <table width=\"100%\" cellpadding=\"15\" cellspacing=\"0\" style=\"background:#ecfdf5;border-radius:8px;\">\n              <tr>\n                <td>\n                  <p style=\"margin:0;color:#047857;font-size:14px;line-height:1.7;\">\n                    <strong>✓ Submission Confirmed</strong><br>\n                    Your information has been received successfully. Please keep this email for your reference.\n                  </p>\n                </td>\n              </tr>\n            </table>\n\n            <p style=\"font-size:14px;line-height:1.7;color:#475569;margin-top:25px;\">\n              Thank you for your interest. We appreciate your time and look forward to staying connected with you.\n            </p>\n\n            <p style=\"font-size:14px;color:#334155;line-height:1.7;\">\n              Best Regards,<br>\n              <strong style=\"color:#172554;\">Registration Team</strong>\n            </p>\n\n          </td>\n        </tr>\n\n        <!-- Footer -->\n        <tr>\n          <td style=\"background:#f8fafc;padding:22px;text-align:center;border-top:1px solid #e2e8f0;\">\n            <p style=\"font-size:12px;color:#64748b;margin:0;\">\n              This is an automated confirmation email. Please do not reply directly.\n            </p>\n            <p style=\"font-size:12px;color:#94a3b8;margin:10px 0 0;\">\n              © 2026 | All Rights Reserved\n            </p>\n          </td>\n        </tr>\n\n      </table>\n\n    </td>\n  </tr>\n</table>\n\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        224
+      ],
+      "id": "0d0944a2-9b5f-4db5-894e-6ca6e78f7863",
+      "name": "Send a message",
+      "webhookId": "065373b1-a68b-4849-8f1d-bc26effc55cc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Qz0vhgBncM8UQPN",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "loveable",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        96
+      ],
+      "id": "109bebce-255f-4198-8c9d-cfe2385f830e",
+      "name": "Webhook",
+      "webhookId": "26e458d2-9dbb-4b53-80d0-1b3396b75709"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "957db8a8-6b53-46f5-89e0-5da530135260",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b25deb974fa46b1fdbc58fdb72c054743e82f442d28f0a6cf2588b671c2d1d70"
+  },
+  "nodeGroups": [],
+  "id": "E6HxyeyQUEk1yX1S",
+  "tags": []
+}
